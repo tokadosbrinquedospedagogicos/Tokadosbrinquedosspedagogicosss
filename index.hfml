@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toka dos Brinquedos Pedagógicos & Papelaria</title>
+    
+    <!-- Tailwind CSS para estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuração de fontes e cores personalizadas do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="min-h-screen bg-orange-50 font-sans text-slate-800 flex flex-col">
+
+    <!-- Toast Notification (Oculto por padrão) -->
+    <div id="toast" class="fixed top-24 right-4 md:right-10 z-50 bg-green-500 text-white px-4 py-3 rounded-xl shadow-lg items-center gap-2 animate-bounce hidden">
+        <i class="fa-solid fa-circle-check text-xl"></i>
+        <span id="toast-msg" class="font-medium"></span>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="bg-orange-500 p-2 rounded-xl flex items-center justify-center w-10 h-10">
+                        <i class="fa-solid fa-puzzle-piece text-white text-xl"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <h1 class="text-2xl font-black text-orange-600 leading-none tracking-tight">
+                            Toka <span class="text-sky-500 font-bold text-xl">dos Brinquedos</span>
+                        </h1>
+                        <span class="text-sm font-semibold text-emerald-500 uppercase tracking-widest leading-none mt-1">
+                            Pedagógicos & Papelaria
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-slate-600 hover:text-orange-500 font-medium transition-colors">Início</a>
+                    <a href="#brinquedos" class="text-slate-600 hover:text-orange-500 font-medium transition-colors">Brinquedos</a>
+                    <a href="#papelaria" class="text-slate-600 hover:text-orange-500 font-medium transition-colors">Papelaria</a>
+                </nav>
+
+                <!-- Cart & Mobile Toggle -->
+                <div class="flex items-center gap-4">
+                    <button class="relative p-2 text-slate-600 hover:text-orange-500 transition-colors">
+                        <i class="fa-solid fa-cart-shopping text-2xl"></i>
+                        <span id="cart-count" class="hidden absolute top-0 right-0 -mt-1 -mr-1 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+                            0
+                        </span>
+                    </button>
+                    
+                    <button class="md:hidden p-2 text-slate-600 text-2xl" onclick="toggleMenu()">
+                        <i id="menu-icon" class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu (Oculto por padrão) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#inicio" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-orange-500 hover:bg-orange-50" onclick="toggleMenu()">Início</a>
+            <a href="#brinquedos" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-orange-500 hover:bg-orange-50" onclick="toggleMenu()">Brinquedos</a>
+            <a href="#papelaria" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-orange-500 hover:bg-orange-50" onclick="toggleMenu()">Papelaria</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        
+        <!-- Hero Section -->
+        <section id="inicio" class="relative bg-sky-100 overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none" style="background-image: radial-gradient(#38bdf8 2px, transparent 2px); background-size: 30px 30px;"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 space-y-6 text-center md:text-left">
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-slate-800 leading-tight">
+                        Aprender e criar é <span class="text-orange-500">muito mais</span> divertido!
+                    </h2>
+                    <p class="text-lg text-slate-600 font-medium">
+                        Descubra nossa seleção de brinquedos pedagógicos e artigos de papelaria que estimulam o desenvolvimento, a arte e a imaginação das crianças de forma apaixonante.
+                    </p>
+                    <div class="pt-4 flex flex-wrap gap-4 justify-center md:justify-start">
+                        <a href="#brinquedos" class="inline-block bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                            Ver Brinquedos
+                        </a>
+                        <a href="#papelaria" class="inline-block bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                            Ver Papelaria
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex gap-4">
+                    <img 
+                        src="https://images.unsplash.com/photo-1595942228394-06105342a30b?auto=format&fit=crop&q=80&w=300" 
+                        alt="Criança brincando com blocos educativos" 
+                        class="rounded-3xl shadow-2xl border-8 border-white transform rotate-2 hover:rotate-0 transition-transform duration-500 w-1/2 object-cover"
+                    />
+                    <img 
+                        src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&q=80&w=300" 
+                        alt="Artigos de Arte e Papelaria" 
+                        class="rounded-3xl shadow-2xl border-8 border-white transform -rotate-2 hover:rotate-0 transition-transform duration-500 w-1/2 object-cover mt-8"
+                    />
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE BRINQUEDOS PEDAGÓGICOS -->
+        <section id="brinquedos" class="py-16 md:py-20 bg-orange-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <div class="flex justify-center mb-4">
+                        <i class="fa-solid fa-cubes text-4xl text-orange-500"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-4">Brinquedos Pedagógicos</h2>
+                    <div class="w-24 h-2 bg-orange-500 mx-auto rounded-full mb-6"></div>
+                    <p class="text-lg text-slate-600">
+                        Brinquedos escolhidos a dedo para o máximo potencial de aprendizado e diversão.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Brinquedo 1 -->
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-orange-100 flex flex-col">
+                        <div class="relative overflow-hidden h-56">
+                            <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&q=80&w=400" alt="Aramado Montanha Russa" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Aramado Montanha Russa</h3>
+                            <p class="text-slate-500 text-sm mb-4 flex-grow">Desenvolve a coordenação motora fina, concentração e percepção visual.</p>
+                            <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
+                                <span class="text-2xl font-extrabold text-orange-500">R$ 89,90</span>
+                                <button onclick="addToCart('Aramado Montanha Russa')" class="bg-orange-500 hover:bg-orange-600 text-white w-12 h-12 rounded-xl transition-colors shadow-md flex items-center justify-center">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brinquedo 2 -->
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-orange-100 flex flex-col">
+                        <div class="relative overflow-hidden h-56">
+                            <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&q=80&w=400" alt="Blocos de Montar de Madeira" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Blocos de Montar</h3>
+                            <p class="text-slate-500 text-sm mb-4 flex-grow">Estimula a criatividade, imaginação e noções espaciais.</p>
+                            <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
+                                <span class="text-2xl font-extrabold text-orange-500">R$ 54,90</span>
+                                <button onclick="addToCart('Blocos de Montar')" class="bg-orange-500 hover:bg-orange-600 text-white w-12 h-12 rounded-xl transition-colors shadow-md flex items-center justify-center">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brinquedo 3 -->
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-orange-100 flex flex-col">
+                        <div class="relative overflow-hidden h-56">
+                            <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&q=80&w=400" alt="Ábaco Educativo Aberto" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Ábaco Educativo Aberto</h3>
+                            <p class="text-slate-500 text-sm mb-4 flex-grow">Facilita o aprendizado das operações matemáticas de forma lúdica.</p>
+                            <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
+                                <span class="text-2xl font-extrabold text-orange-500">R$ 68,00</span>
+                                <button onclick="addToCart('Ábaco Educativo Aberto')" class="bg-orange-500 hover:bg-orange-600 text-white w-12 h-12 rounded-xl transition-colors shadow-md flex items-center justify-center">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE PAPELARIA -->
+        <section id="papelaria" class="py-16 md:py-20 bg-sky-50 border-t border-sky-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <div class="flex justify-center mb-4">
+                        <i class="fa-solid fa-palette text-4xl text-sky-500"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-4">Artigos de Papelaria</h2>
+                    <div class="w-24 h-2 bg-sky-500 mx-auto rounded-full mb-6"></div>
+                    <p class="text-lg text-slate-600">
+                        Tudo o que os pequenos precisam para desenhar, pintar, colar e deixar a imaginação fluir.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Papelaria 1 -->
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-sky-100 flex flex-col">
+                        <div class="relative overflow-hidden h-56">
+                            <img src="https://images.unsplash.com/photo-1516962080544-eac695c92f91?auto=format&fit=crop&q=80&w=400" alt="Kit Lápis de Cor" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Kit Lápis de Cor (24 cores)</h3>
+                            <p class="text-slate-500 text-sm mb-4 flex-grow">Cores vibrantes e mina resistente. Ideal para desenhos e pinturas escolares.</p>
+                            <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
+                                <span class="text-2xl font-extrabold text-sky-500">R$ 29,90</span>
+                                <button onclick="addToCart('Kit Lápis de Cor 24c')" class="bg-sky-500 hover:bg-sky-600 text-white w-12 h-12 rounded-xl transition-colors shadow-md flex items-center justify-center">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Papelaria 2 -->
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-sky-100 flex flex-col">
+                        <div class="relative overflow-hidden h-56">
+                            <img src="https://images.unsplash.com/photo-1531346878377-a541e4a115fc?auto=format&fit=crop&q=80&w=400" alt="Caderno de Desenho" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Caderno de Desenho</h3>
+                            <p class="text-slate-500 text-sm mb-4 flex-grow">Folhas em branco com alta gramatura. O espaço perfeito para grandes ideias.</p>
+                            <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
+                                <span class="text-2xl font-extrabold text-sky-500">R$ 18,50</span>
+                                <button onclick="addToCart('Caderno de Desenho')" class="bg-sky-500 hover:bg-sky-600 text-white w-12 h-12 rounded-xl transition-colors shadow-md flex items-center justify-center">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Papelaria 3 -->
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-sky-100 flex flex-col">
+                        <div class="relative overflow-hidden h-56">
+                            <img src="https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&q=80&w=400" alt="Tinta Guache Colorida" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Kit Tinta Guache (6 cores)</h3>
+                            <p class="text-slate-500 text-sm mb-4 flex-grow">Tintas atóxicas e laváveis para garantir a diversão sem preocupações.</p>
+                            <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
+                                <span class="text-2xl font-extrabold text-sky-500">R$ 15,50</span>
+                                <button onclick="addToCart('Kit Tinta Guache')" class="bg-sky-500 hover:bg-sky-600 text-white w-12 h-12 rounded-xl transition-colors shadow-md flex items-center justify-center">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Papelaria 4 -->
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-sky-100 flex flex-col">
+                        <div class="relative overflow-hidden h-56">
+                            <img src="https://images.unsplash.com/photo-1509343256512-d77a5cb3791b?auto=format&fit=crop&q=80&w=400" alt="Tesoura Escolar e Materiais" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Tesoura s/ ponta + Cola Bastão</h3>
+                            <p class="text-slate-500 text-sm mb-4 flex-grow">Kit de recortes seguro para crianças. Facilita trabalhos manuais e colagens.</p>
+                            <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
+                                <span class="text-2xl font-extrabold text-sky-500">R$ 12,00</span>
+                                <button onclick="addToCart('Tesoura e Cola Bastão')" class="bg-sky-500 hover:bg-sky-600 text-white w-12 h-12 rounded-xl transition-colors shadow-md flex items-center justify-center">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Papelaria 5 -->
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-sky-100 flex flex-col">
+                        <div class="relative overflow-hidden h-56">
+                            <img src="https://plus.unsplash.com/premium_photo-1664303102146-512c1743ca20?auto=format&fit=crop&q=80&w=400" alt="Massa de Modelar" class="w-full h-full object-cover">
+                   
